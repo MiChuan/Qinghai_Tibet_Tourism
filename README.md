@@ -54,15 +54,30 @@ npx serve .
 
 ## 部署到 GitHub Pages
 
-### 方式一：GitHub Actions（推荐，已配置）
+> **首次部署必须先启用 Pages**，否则 Actions 会报 `Get Pages site failed / Not Found`。
 
-1. 将代码推送到 `main` 分支
-2. 在仓库 **Settings → Pages** 中，Source 选择 **GitHub Actions**
-3. 推送后 workflow 自动构建部署
+### 方式一：静态分支（最简单，推荐）
 
-### 方式二：静态分支
+1. 打开 [仓库 Pages 设置](https://github.com/MiChuan/Qinghai_Tibet_Tourism/settings/pages)
+2. **Build and deployment → Source** 选择 **Deploy from a branch**
+3. **Branch** 选 `main`，**Folder** 选 `/ (root)`，保存
+4. 等待 1–2 分钟，访问 **https://michuan.github.io/Qinghai_Tibet_Tourism/**
 
-在 **Settings → Pages** 中，Source 选择 **Deploy from a branch**，Branch 选 `main`，Folder 选 `/ (root)`。
+无需 GitHub Actions，静态文件可直接发布。
+
+### 方式二：GitHub Actions
+
+1. **先** 打开 [仓库 Pages 设置](https://github.com/MiChuan/Qinghai_Tibet_Tourism/settings/pages)
+2. **Build and deployment → Source** 选择 **GitHub Actions**
+3. 推送代码到 `main`，或在 **Actions** 页重新运行 **Deploy GitHub Pages** workflow
+
+### 故障排查
+
+| 报错 | 原因 | 处理 |
+|------|------|------|
+| `Get Pages site failed` / `Not Found` | 未在 Settings 启用 Pages | 按上面方式一或方式二先启用 |
+| 页面 404 | 刚启用，还在构建 | 等 1–2 分钟后刷新 |
+| Actions 成功但打不开 | Source 不是 GitHub Actions | Settings → Pages 改为 GitHub Actions |
 
 ## 数据维护
 
