@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青藏新疆大环线 · 旅行助手</title>
+  <meta name="description" content="15天青藏新疆大环线路书与物资准备清单">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🏔️ 青藏新疆大环线</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">首页</a>
+        <a href="routebook.html" class="nav-link">路书</a>
+        <a href="checklist.html" class="nav-link">物资清单</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="page-header">
+      <h1>青藏新疆大环线</h1>
+      <p>15 天穿越高原、沙漠与湖泊 — 路书 + 物资准备一站搞定</p>
+      <div class="meta-tags">
+        <span class="meta-tag">📅 2026年6月</span>
+        <span class="meta-tag">👥 2人</span>
+        <span class="meta-tag">🚂 火车+包车</span>
+        <span class="meta-tag">⛰️ 海拔 0–5200m</span>
+      </div>
+    </header>
+
+    <div class="hero-grid">
+      <a href="routebook.html" class="module-card">
+        <div class="module-icon">🗺️</div>
+        <h2>路书</h2>
+        <p>查看 15 天全程路线与每日详细行程，包含途经站点、海拔提醒与注意事项。支持全程概览与逐日切换。</p>
+        <span class="module-btn">查看路书 →</span>
+      </a>
+
+      <a href="checklist.html" class="module-card">
+        <div class="module-icon">🎒</div>
+        <h2>物资准备清单</h2>
+        <p>证件、衣物、高原防护、药品、电子设备等 64 项装备 Todo 清单。勾选进度自动保存，出发前一目了然。</p>
+        <span class="module-btn">开始准备 →</span>
+      </a>
+    </div>
+
+    <div class="external-links" id="externalLinks"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>贵阳 → 西宁 → 拉萨 → 珠峰 → 敦煌 → 新疆 → 兰州 → 贵阳</p>
+  </footer>
+
+  <script>
+    fetch("data/itinerary.json")
+      .then(r => r.json())
+      .then(data => {
+        const container = document.getElementById("externalLinks");
+        data.links.forEach(link => {
+          const a = document.createElement("a");
+          a.className = "external-link";
+          a.href = link.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${link.icon} ${link.name}`;
+          container.appendChild(a);
+        });
+      });
+  </script>
+</body>
+</html>

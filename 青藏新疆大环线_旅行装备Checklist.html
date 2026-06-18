@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青藏新疆大环线 · 旅行装备Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .trip-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+        .trip-info span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .section-header {
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .section-header:hover {
+            opacity: 0.9;
+        }
+        .section-header .count {
+            font-size: 12px;
+            background: rgba(255,255,255,0.3);
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+        .section-content {
+            background: #fafafa;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .section-content.active {
+            max-height: 2000px;
+            padding: 15px 20px;
+        }
+        .item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: all 0.2s;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item:hover {
+            background: rgba(0,0,0,0.02);
+            margin: 0 -10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-right: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            margin-top: 2px;
+        }
+        .checkbox:hover {
+            border-color: #667eea;
+        }
+        .checkbox.checked {
+            background: #667eea;
+            border-color: #667eea;
+        }
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .item-desc {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.4;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .tag-core {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .tag-rec {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        .tag-opt {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .item.checked .item-name {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+        .item.checked .item-desc {
+            color: #ccc;
+        }
+
+        .itinerary-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+        }
+        .itinerary-section h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+        .day-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .day-num {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 16px;
+        }
+        .day-route {
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+        .day-note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .day-alert {
+            font-size: 12px;
+            color: #c62828;
+            background: #ffebee;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .toggle-all {
+            text-align: center;
+            padding: 15px;
+            background: #f0f0f0;
+        }
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a6fd6;
+        }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+        .btn-secondary:hover {
+            background: #f0f0ff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+            background: #f8f9fa;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .section-content {
+                max-height: none !important;
+                padding: 15px 20px !important;
+            }
+            .btn, .toggle-all {
+                display: none;
+            }
+            .checkbox {
+                border: 2px solid #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏔️ 青藏新疆大环线</h1>
+            <div class="subtitle">15天旅行装备完整Checklist · 两男生版</div>
+            <div class="trip-info">
+                <span>📅 2026年6月</span>
+                <span>👥 2人</span>
+                <span>🚂 火车+包车</span>
+                <span>⛰️ 海拔0-5200m</span>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <!-- 行程概览 -->
+            <div class="itinerary-section">
+                <h2>📍 行程概览与每日提醒</h2>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 1</span>
+                    </div>
+                    <div class="day-route">贵阳站 → 西宁站</div>
+                    <div class="day-note">火车/飞机，适应海拔</div>
+                    
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 2</span>
+                    </div>
+                    <div class="day-route">西宁 → 青海湖 → 茶卡盐湖 → 格尔木</div>
+                    <div class="day-note">海拔3200m，高原初体验</div>
+                    <div class="day-alert">⚠️ 鞋套、鲜艳衣物</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 3</span>
+                    </div>
+                    <div class="day-route">格尔木 → 拉萨</div>
+                    <div class="day-note">火车翻越唐古拉山5072m</div>
+                    <div class="day-alert">⚠️ 氧气瓶、葡萄糖</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 4</span>
+                    </div>
+                    <div class="day-route">拉萨市区</div>
+                    <div class="day-note">海拔3650m，适应休整</div>
+                    <div class="day-alert">⚠️ 布达拉宫预约</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 5</span>
+                    </div>
+                    <div class="day-route">拉萨 → 雅鲁藏布大峡谷 → 米林</div>
+                    <div class="day-note">海拔2900m，峡谷风光</div>
+                    <div class="day-alert">⚠️ 防雨装备</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 6</span>
+                    </div>
+                    <div class="day-route">米林 → 巴松措 → 羊湖 → 卡若拉冰川 → 日喀则</div>
+                    <div class="day-note">海拔3800m，长途车程</div>
+                    <div class="day-alert">⚠️ 晕车药</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 7</span>
+                    </div>
+                    <div class="day-route">日喀则 → 珠峰大本营</div>
+                    <div class="day-note">海拔5200m，最高挑战</div>
+                    <div class="day-alert">⚠️ -15°C睡袋、大量氧气</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 8</span>
+                    </div>
+                    <div class="day-route">珠峰 → 加乌拉山 → 纳木措 → 拉萨</div>
+                    <div class="day-note">海拔4718m，纳木措易高反</div>
+                    <div class="day-alert">⚠️ 保暖、慢行</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 9</span>
+                    </div>
+                    <div class="day-route">拉萨 → 格尔木</div>
+                    <div class="day-note">火车返程，休整</div>
+                    
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 10</span>
+                    </div>
+                    <div class="day-route">格尔木 → 莫高窟 → 鸣沙山 → 玉门</div>
+                    <div class="day-note">海拔1100m，沙漠气候</div>
+                    <div class="day-alert">⚠️ 莫高窟预约</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 11</span>
+                    </div>
+                    <div class="day-route">玉门 → 乌鲁木齐 → 天山大峡谷</div>
+                    <div class="day-note">海拔800m，城市补给</div>
+                    <div class="day-alert">⚠️ 防雨</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 12</span>
+                    </div>
+                    <div class="day-route">乌鲁木齐 → 赛里木湖 → 伊宁</div>
+                    <div class="day-note">海拔2070m，湖泊风光</div>
+                    <div class="day-alert">⚠️ 防风外套</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 13</span>
+                    </div>
+                    <div class="day-route">伊宁 → 巴音布鲁克 → 乌鲁木齐</div>
+                    <div class="day-note">海拔2500m，草原湿地</div>
+                    <div class="day-alert">⚠️ 驱蚊、长焦镜头</div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 14</span>
+                    </div>
+                    <div class="day-route">乌鲁木齐 → 兰州</div>
+                    <div class="day-note">火车/飞机，过渡</div>
+                    
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-num">Day 15</span>
+                    </div>
+                    <div class="day-route">兰州 → 贵阳</div>
+                    <div class="day-note">返程结束</div>
+                    
+                </div>
+
+            </div>
+
+            <div class="toggle-all">
+                <button class="btn btn-primary" onclick="expandAll()">展开全部</button>
+                <button class="btn btn-secondary" onclick="collapseAll()">收起全部</button>
+                <button class="btn btn-secondary" onclick="uncheckAll()">重置勾选</button>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #e74c3c;">
+                    <span>📋 证件类</span>
+                    <span class="count">4项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                身份证
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">必带！全程安检</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                边防证
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">提前办理！珠峰/阿里/山南需</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                学生证
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">景区门票优惠</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                少量现金
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">偏远地区信号差备用</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #3498db;">
+                    <span>👕 衣物类</span>
+                    <span class="count">20项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                冲锋衣（带内胆）
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">防风防水，外层核心</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                轻薄羽绒服
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">珠峰/纳木措夜间-10°C</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                抓绒衣/薄羽绒内胆
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">中层保暖</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                保暖内衣套装
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">3套轮换</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                速干短袖/长袖T恤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">4件，低海拔白天用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                速干内裤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">若干</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                冲锋裤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">2条，防水防风</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                软壳裤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">2条，日常穿着</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                保暖秋裤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">2条，高海拔用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                中高帮防水徒步鞋
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">2双轮换，保护脚踝</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                运动鞋
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">1双，城市/火车穿</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                厚羊毛袜
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">6双，保暖吸汗</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                拖鞋
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">酒店/火车用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                毛线帽/抓绒帽
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">头部保暖，高海拔必备</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                遮阳帽
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">防晒用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                保暖手套
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">珠峰/纳木措/冰川用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                薄手套
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">日常防晒</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                魔术头巾/面罩
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">4条，防晒防尘</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                鞋套
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">茶卡盐湖下湖用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                -15°C羽绒睡袋
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">珠峰大本营帐篷用</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #9b59b6;">
+                    <span>🏔️ 高原防护</span>
+                    <span class="count">9项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                防晒霜 SPF50+
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">高原紫外线极强，3瓶</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                墨镜/雪镜
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">防雪盲，必须</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                润唇膏
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">3-4支，极度干燥</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                保温杯 500ml+
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">多喝温水缓解高反</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                红景天胶囊
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">提前1周开始服用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                高原安
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">高反缓解</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                葡萄糖口服液/粉
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">快速补充能量</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                便携氧气瓶
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">4-6瓶，药店购买</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                血氧仪
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">监测血氧饱和度</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #e67e22;">
+                    <span>💊 药品包</span>
+                    <span class="count">12项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                布洛芬/对乙酰氨基酚
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">退烧止痛，高反头痛</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                阿莫西林/头孢
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">消炎</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                感冒冲剂
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">预防感冒</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                蒙脱石散
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">止泻</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                肠炎宁
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">肠胃不适</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                益生菌
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">调节肠道</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                晕车药
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">珠峰108拐/长途车程</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                眼药水
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">干燥+紫外线</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                创可贴
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">外伤</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                碘伏棉签
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">消毒</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                云南白药喷雾
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">扭伤</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                驱蚊液
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">巴音布鲁克/青海湖</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #1abc9c;">
+                    <span>📱 电子设备</span>
+                    <span class="count">9项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                手机
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">日常必备</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                充电宝 20000mAh
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">2个，火车/景区耗电快</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                相机
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">风景绝美，必带</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                相机备用电池×3
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">低温掉电快</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                无人机
+                                <span class="tag tag-opt">可选</span>
+                            </div>
+                            <div class="item-desc">航拍用（注意禁飞区）</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                三脚架
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">星空/日出/日落</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                车载充电器
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">包车/自驾用</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                插线板
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">酒店插座不够</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                头灯/小手电
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">珠峰大本营夜间</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #f39c12;">
+                    <span>🧴 日用洗漱</span>
+                    <span class="count">5项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                速干毛巾
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">2条</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                旅行装洗漱用品
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">洗发水/沐浴露/牙膏/牙刷</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                湿巾/免洗洗手液
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">条件艰苦地区</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                一次性内裤
+                                <span class="tag tag-core">核心</span>
+                            </div>
+                            <div class="item-desc">15条，强烈推荐</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                垃圾袋
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">若干，环保</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)" style="background: #27ae60;">
+                    <span>🍫 食物补给</span>
+                    <span class="count">5项</span>
+                </div>
+                <div class="section-content active">
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                巧克力/士力架
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">快速补充热量</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                牛肉干/坚果
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">高热量零食</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                自热米饭/火锅
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">火车/景区应急</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                方便面/饼干
+                                <span class="tag tag-opt">可选</span>
+                            </div>
+                            <div class="item-desc">backup</div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-info">
+                            <div class="item-name">
+                                口香糖/糖果
+                                <span class="tag tag-rec">推荐</span>
+                            </div>
+                            <div class="item-desc">缓解火车耳鸣</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-num" id="totalItems">0</div>
+                <div class="stat-label">总物品</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" id="checkedItems">0</div>
+                <div class="stat-label">已准备</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" id="progressPercent">0%</div>
+                <div class="stat-label">完成度</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" id="coreItems">0</div>
+                <div class="stat-label">核心物品</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🖨️ 打印提示：使用浏览器打印功能（Ctrl+P），可生成纸质版随身携带</p>
+            <p>⚠️ 出发前务必检查：边防证、布达拉宫预约、莫高窟预约、相机电池</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            content.classList.toggle('active');
+        }
+
+        function toggleCheck(checkbox) {
+            checkbox.classList.toggle('checked');
+            const item = checkbox.parentElement;
+            item.classList.toggle('checked');
+            updateStats();
+        }
+
+        function expandAll() {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('active'));
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+        }
+
+        function uncheckAll() {
+            document.querySelectorAll('.checkbox').forEach(el => {
+                el.classList.remove('checked');
+                el.parentElement.classList.remove('checked');
+            });
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = document.querySelectorAll('.item').length;
+            const checked = document.querySelectorAll('.checkbox.checked').length;
+            const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+            const core = document.querySelectorAll('.tag-core').length;
+
+            document.getElementById('totalItems').textContent = total;
+            document.getElementById('checkedItems').textContent = checked;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('coreItems').textContent = core;
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        // 初始化统计
+        updateStats();
+    </script>
+</body>
+</html>

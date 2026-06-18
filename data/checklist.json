@@ -1,0 +1,132 @@
+{
+  "title": "旅行装备 Checklist",
+  "subtitle": "15天青藏新疆大环线 · 两男生版",
+  "sections": [
+    {
+      "id": "documents",
+      "name": "证件类",
+      "icon": "📋",
+      "color": "#e74c3c",
+      "items": [
+        { "name": "身份证", "desc": "必带！全程安检", "tag": "core" },
+        { "name": "边防证", "desc": "提前办理！珠峰/阿里/山南需", "tag": "core" },
+        { "name": "学生证", "desc": "景区门票优惠", "tag": "rec" },
+        { "name": "少量现金", "desc": "偏远地区信号差备用", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "clothing",
+      "name": "衣物类",
+      "icon": "👕",
+      "color": "#3498db",
+      "items": [
+        { "name": "冲锋衣（带内胆）", "desc": "防风防水，外层核心", "tag": "core" },
+        { "name": "轻薄羽绒服", "desc": "珠峰/纳木措夜间-10°C", "tag": "core" },
+        { "name": "抓绒衣/薄羽绒内胆", "desc": "中层保暖", "tag": "core" },
+        { "name": "保暖内衣套装", "desc": "3套轮换", "tag": "core" },
+        { "name": "速干短袖/长袖T恤", "desc": "4件，低海拔白天用", "tag": "core" },
+        { "name": "速干内裤", "desc": "若干", "tag": "core" },
+        { "name": "冲锋裤", "desc": "2条，防水防风", "tag": "core" },
+        { "name": "软壳裤", "desc": "2条，日常穿着", "tag": "core" },
+        { "name": "保暖秋裤", "desc": "2条，高海拔用", "tag": "core" },
+        { "name": "中高帮防水徒步鞋", "desc": "2双轮换，保护脚踝", "tag": "core" },
+        { "name": "运动鞋", "desc": "1双，城市/火车穿", "tag": "rec" },
+        { "name": "厚羊毛袜", "desc": "6双，保暖吸汗", "tag": "core" },
+        { "name": "拖鞋", "desc": "酒店/火车用", "tag": "rec" },
+        { "name": "毛线帽/抓绒帽", "desc": "头部保暖，高海拔必备", "tag": "core" },
+        { "name": "遮阳帽", "desc": "防晒用", "tag": "core" },
+        { "name": "保暖手套", "desc": "珠峰/纳木措/冰川用", "tag": "core" },
+        { "name": "薄手套", "desc": "日常防晒", "tag": "rec" },
+        { "name": "魔术头巾/面罩", "desc": "4条，防晒防尘", "tag": "core" },
+        { "name": "鞋套", "desc": "茶卡盐湖下湖用", "tag": "rec" },
+        { "name": "-15°C羽绒睡袋", "desc": "珠峰大本营帐篷用", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "altitude",
+      "name": "高原防护",
+      "icon": "🏔️",
+      "color": "#9b59b6",
+      "items": [
+        { "name": "防晒霜 SPF50+", "desc": "高原紫外线极强，3瓶", "tag": "core" },
+        { "name": "墨镜/雪镜", "desc": "防雪盲，必须", "tag": "core" },
+        { "name": "润唇膏", "desc": "3-4支，极度干燥", "tag": "core" },
+        { "name": "保温杯 500ml+", "desc": "多喝温水缓解高反", "tag": "core" },
+        { "name": "红景天胶囊", "desc": "提前1周开始服用", "tag": "core" },
+        { "name": "高原安", "desc": "高反缓解", "tag": "core" },
+        { "name": "葡萄糖口服液/粉", "desc": "快速补充能量", "tag": "core" },
+        { "name": "便携氧气瓶", "desc": "4-6瓶，药店购买", "tag": "core" },
+        { "name": "血氧仪", "desc": "监测血氧饱和度", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "medicine",
+      "name": "药品包",
+      "icon": "💊",
+      "color": "#e67e22",
+      "items": [
+        { "name": "布洛芬/对乙酰氨基酚", "desc": "退烧止痛，高反头痛", "tag": "core" },
+        { "name": "阿莫西林/头孢", "desc": "消炎", "tag": "rec" },
+        { "name": "感冒冲剂", "desc": "预防感冒", "tag": "rec" },
+        { "name": "蒙脱石散", "desc": "止泻", "tag": "rec" },
+        { "name": "肠炎宁", "desc": "肠胃不适", "tag": "rec" },
+        { "name": "益生菌", "desc": "调节肠道", "tag": "rec" },
+        { "name": "晕车药", "desc": "珠峰108拐/长途车程", "tag": "core" },
+        { "name": "眼药水", "desc": "干燥+紫外线", "tag": "rec" },
+        { "name": "创可贴", "desc": "外伤", "tag": "rec" },
+        { "name": "碘伏棉签", "desc": "消毒", "tag": "rec" },
+        { "name": "云南白药喷雾", "desc": "扭伤", "tag": "rec" },
+        { "name": "驱蚊液", "desc": "巴音布鲁克/青海湖", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "electronics",
+      "name": "电子设备",
+      "icon": "📱",
+      "color": "#1abc9c",
+      "items": [
+        { "name": "手机", "desc": "日常必备", "tag": "core" },
+        { "name": "充电宝 20000mAh", "desc": "2个，火车/景区耗电快", "tag": "core" },
+        { "name": "相机", "desc": "风景绝美，必带", "tag": "rec" },
+        { "name": "相机备用电池×3", "desc": "低温掉电快", "tag": "rec" },
+        { "name": "无人机", "desc": "航拍用（注意禁飞区）", "tag": "opt" },
+        { "name": "三脚架", "desc": "星空/日出/日落", "tag": "rec" },
+        { "name": "车载充电器", "desc": "包车/自驾用", "tag": "rec" },
+        { "name": "插线板", "desc": "酒店插座不够", "tag": "rec" },
+        { "name": "头灯/小手电", "desc": "珠峰大本营夜间", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "daily",
+      "name": "日用洗漱",
+      "icon": "🧴",
+      "color": "#f39c12",
+      "items": [
+        { "name": "速干毛巾", "desc": "2条", "tag": "rec" },
+        { "name": "旅行装洗漱用品", "desc": "洗发水/沐浴露/牙膏/牙刷", "tag": "core" },
+        { "name": "湿巾/免洗洗手液", "desc": "条件艰苦地区", "tag": "rec" },
+        { "name": "一次性内裤", "desc": "15条，强烈推荐", "tag": "core" },
+        { "name": "垃圾袋", "desc": "若干，环保", "tag": "rec" }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "食物补给",
+      "icon": "🍫",
+      "color": "#27ae60",
+      "items": [
+        { "name": "巧克力/士力架", "desc": "快速补充热量", "tag": "rec" },
+        { "name": "牛肉干/坚果", "desc": "高热量零食", "tag": "rec" },
+        { "name": "自热米饭/火锅", "desc": "火车/景区应急", "tag": "rec" },
+        { "name": "方便面/饼干", "desc": "backup", "tag": "opt" },
+        { "name": "口香糖/糖果", "desc": "缓解火车耳鸣", "tag": "rec" }
+      ]
+    }
+  ],
+  "reminders": [
+    "边防证提前办理",
+    "布达拉宫预约",
+    "莫高窟预约",
+    "相机备用电池"
+  ]
+}
