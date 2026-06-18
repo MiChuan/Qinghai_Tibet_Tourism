@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西域食志 · 青藏新疆大环线</title>
+  <meta name="description" content="青海美食、西藏美食、新疆美食、甘肃美食带图片的西域食志模块">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🏔️ 青藏新疆大环线</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="routebook.html" class="nav-link">路书</a>
+        <a href="checklist.html" class="nav-link">物资清单</a>
+        <a href="food.html" class="nav-link active">西域食志</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap food-page">
+    <header class="page-header">
+      <h1>西域食志</h1>
+      <p>用一口美食，记住青海、西藏、新疆、甘肃的路途风味</p>
+      <div class="meta-tags">
+        <span class="meta-tag">🥘 四省美食</span>
+        <span class="meta-tag">📷 图文展示</span>
+        <span class="meta-tag">🧭 省份锚点导航</span>
+      </div>
+    </header>
+
+    <div class="food-layout">
+      <aside class="card food-sidebar" aria-label="省份美食导航">
+        <div class="food-sidebar-title">省份导航</div>
+        <nav class="food-province-nav" id="provinceNav">
+          <a href="#qinghai" class="food-nav-item" data-province="qinghai">
+            <span class="food-nav-icon">🏔️</span>
+            <span class="food-nav-text">
+              <strong>青海</strong>
+              <small>酿皮 · 手抓羊肉 · 酸奶</small>
+            </span>
+          </a>
+          <a href="#xizang" class="food-nav-item" data-province="xizang">
+            <span class="food-nav-icon">🙏</span>
+            <span class="food-nav-text">
+              <strong>西藏</strong>
+              <small>糌粑 · 藏面 · 甜茶</small>
+            </span>
+          </a>
+          <a href="#xinjiang" class="food-nav-item" data-province="xinjiang">
+            <span class="food-nav-icon">🐪</span>
+            <span class="food-nav-text">
+              <strong>新疆</strong>
+              <small>大盘鸡 · 烤包子 · 抓饭</small>
+            </span>
+          </a>
+          <a href="#gansu" class="food-nav-item" data-province="gansu">
+            <span class="food-nav-icon">🍜</span>
+            <span class="food-nav-text">
+              <strong>甘肃</strong>
+              <small>牛肉面 · 浆水面 · 甜醅子</small>
+            </span>
+          </a>
+        </nav>
+        <div class="food-sidebar-actions">
+          <a href="#top" class="food-sidebar-btn">↑ 返回顶部</a>
+          <a href="index.html" class="food-sidebar-btn food-sidebar-btn-outline">🏠 返回首页</a>
+        </div>
+      </aside>
+
+      <div class="food-main">
+        <section class="food-hero card">
+          <div class="card-body food-hero-body">
+            <div>
+              <h2>沿着路线，尝遍西域风味</h2>
+              <p>左侧省份导航可快速跳转到对应美食板块；每个省份精选 3–5 道代表菜，附简要介绍与风味标签。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="food-grid" aria-label="省份美食速览">
+          <a class="food-card" href="#qinghai">
+            <div class="food-image food-image-qinghai"></div>
+            <div class="food-card-body">
+              <h2>青海美食</h2>
+              <p>酿皮、手抓羊肉、酸奶、尕面片，感受高原清爽与浓香并存的味道。</p>
+              <span class="food-link">查看 5 道代表菜 →</span>
+            </div>
+          </a>
+
+          <a class="food-card" href="#xizang">
+            <div class="food-image food-image-xizang"></div>
+            <div class="food-card-body">
+              <h2>西藏美食</h2>
+              <p>糌粑、藏面、甜茶、牦牛肉干，让高原日常的烟火气温暖旅途。</p>
+              <span class="food-link">查看 5 道代表菜 →</span>
+            </div>
+          </a>
+
+          <a class="food-card" href="#xinjiang">
+            <div class="food-image food-image-xinjiang"></div>
+            <div class="food-card-body">
+              <h2>新疆美食</h2>
+              <p>大盘鸡、烤包子、抓饭、馕坑烤肉，浓烈香气拉满西域豪迈感。</p>
+              <span class="food-link">查看 5 道代表菜 →</span>
+            </div>
+          </a>
+
+          <a class="food-card" href="#gansu">
+            <div class="food-image food-image-gansu"></div>
+            <div class="food-card-body">
+              <h2>甘肃美食</h2>
+              <p>牛肉面、浆水面、甜醅子、灰豆子，在黄土与丝路之间品味地道风物。</p>
+              <span class="food-link">查看 4 道代表菜 →</span>
+            </div>
+          </a>
+        </section>
+
+        <section class="food-detail-list">
+          <article class="food-detail card" id="qinghai" data-province="qinghai">
+            <div class="food-detail-media food-image-qinghai"></div>
+            <div class="card-body">
+              <div class="food-detail-header">
+                <h3>青海美食</h3>
+                <span class="food-dish-count">5 道代表菜</span>
+              </div>
+              <p class="food-detail-intro">青海菜以清爽、奶香、羊肉和面食为主，最适合在高原旅行中补充体力。西宁、格尔木沿途餐馆与夜市都能尝到地道风味。</p>
+              <ul class="food-dish-list">
+                <li class="food-dish">
+                  <div class="food-dish-name">酿皮</div>
+                  <p class="food-dish-desc">青海版凉皮，筋道透亮，拌以辣子、蒜汁和芥末，酸辣爽口，是西宁市井小吃代表。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">小吃</span>
+                    <span class="food-tag">酸辣</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">手抓羊肉</div>
+                  <p class="food-dish-desc">草原放养羊，清水煮后手撕蘸椒盐，肉质鲜嫩少膻，豪迈吃法最配高原旅途。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">羊肉</span>
+                    <span class="food-tag">硬菜</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">青海老酸奶</div>
+                  <p class="food-dish-desc">表层奶皮厚实，酸甜浓郁，牧区与市区小店皆有售，饭后解腻首选。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">奶制品</span>
+                    <span class="food-tag">甜品</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">尕面片</div>
+                  <p class="food-dish-desc">手工揪面片烩入羊肉蔬菜汤，家常暖身，格尔木、西宁面馆常见，续航体力好选择。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">面食</span>
+                    <span class="food-tag">暖身</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">甜醅</div>
+                  <p class="food-dish-desc">青稞发酵而成的微醺甜点，口感软糯带酒香，夏季冰镇后清凉解暑。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">青稞</span>
+                    <span class="food-tag">发酵</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="#top" class="food-section-back">↑ 返回顶部</a>
+            </div>
+          </article>
+
+          <article class="food-detail card" id="xizang" data-province="xizang">
+            <div class="food-detail-media food-image-xizang"></div>
+            <div class="card-body">
+              <div class="food-detail-header">
+                <h3>西藏美食</h3>
+                <span class="food-dish-count">5 道代表菜</span>
+              </div>
+              <p class="food-detail-intro">西藏饮食朴实而温暖，甜茶、藏面和糌粑是最有代表性的高原日常风味。拉萨八廓街周边茶馆与藏餐馆是体验首选。</p>
+              <ul class="food-dish-list">
+                <li class="food-dish">
+                  <div class="food-dish-name">糌粑</div>
+                  <p class="food-dish-desc">青稞炒面捏入酥油茶，藏族传统主食，能量密集，是认识藏餐文化的入门之选。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">主食</span>
+                    <span class="food-tag">青稞</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">藏面</div>
+                  <p class="food-dish-desc">碱水面配牛肉汤，面条粗韧有嚼劲，拉萨早餐摊与甜茶馆均有供应。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">面食</span>
+                    <span class="food-tag">早餐</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">甜茶</div>
+                  <p class="food-dish-desc">藏式奶茶，红茶加牛奶熬煮，酥香甘甜，八廓街茶馆里坐一下午的标配。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">饮品</span>
+                    <span class="food-tag">茶馆</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">牦牛肉干</div>
+                  <p class="food-dish-desc">高原牦牛肉风干制成，肉香扎实耐嚼，旅途零食与伴手礼两相宜。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">零食</span>
+                    <span class="food-tag">牦牛肉</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">酥油茶</div>
+                  <p class="food-dish-desc">酥油、砖茶与盐搅打而成，咸香浓郁，御寒提神，藏地待客必备饮品。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">饮品</span>
+                    <span class="food-tag">御寒</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="#top" class="food-section-back">↑ 返回顶部</a>
+            </div>
+          </article>
+
+          <article class="food-detail card" id="xinjiang" data-province="xinjiang">
+            <div class="food-detail-media food-image-xinjiang"></div>
+            <div class="card-body">
+              <div class="food-detail-header">
+                <h3>新疆美食</h3>
+                <span class="food-dish-count">5 道代表菜</span>
+              </div>
+              <p class="food-detail-intro">新疆美食讲究香、浓、足，烧烤、抓饭、面点和水果都极具感染力。乌鲁木齐、伊宁、巴音布鲁克沿途餐馆香气四溢。</p>
+              <ul class="food-dish-list">
+                <li class="food-dish">
+                  <div class="food-dish-name">大盘鸡</div>
+                  <p class="food-dish-desc">鸡块、土豆与宽面同炖，香辣豪迈，汤汁拌面一绝，新疆餐桌上的硬菜之王。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">硬菜</span>
+                    <span class="food-tag">香辣</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">烤包子</div>
+                  <p class="food-dish-desc">馕坑烤制，外皮酥脆内馅多汁，羊肉洋葱馅最经典，咬开汤汁四溢。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">小吃</span>
+                    <span class="food-tag">馕坑</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">手抓饭</div>
+                  <p class="food-dish-desc">羊肉、胡萝卜与大米焖煮，油润香甜，维吾尔族节庆美食，大锅盛出香气扑鼻。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">主食</span>
+                    <span class="food-tag">焖饭</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">馕坑烤肉</div>
+                  <p class="food-dish-desc">羊肉串挂入馕坑明火烤制，外焦里嫩，孜然辣椒面一撒，西域豪迈感拉满。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">烧烤</span>
+                    <span class="food-tag">孜然</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">拉条子</div>
+                  <p class="food-dish-desc">手工拉制的拌面，配番茄牛肉或辣子炒肉，筋道弹牙，新疆人日常午餐首选。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">面食</span>
+                    <span class="food-tag">拌面</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="#top" class="food-section-back">↑ 返回顶部</a>
+            </div>
+          </article>
+
+          <article class="food-detail card" id="gansu" data-province="gansu">
+            <div class="food-detail-media food-image-gansu"></div>
+            <div class="card-body">
+              <div class="food-detail-header">
+                <h3>甘肃美食</h3>
+                <span class="food-dish-count">4 道代表菜</span>
+              </div>
+              <p class="food-detail-intro">甘肃地跨丝路，既有西北面食的扎实，也有沿线饮食文化的融合感。兰州是牛肉面之都，沿途浆水面、甜醅子也别具风味。</p>
+              <ul class="food-dish-list">
+                <li class="food-dish">
+                  <div class="food-dish-name">兰州牛肉面</div>
+                  <p class="food-dish-desc">一清二白三红四绿，汤鲜面劲，清晨一碗暖胃醒神，甘肃美食名片。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">面食</span>
+                    <span class="food-tag">早餐</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">浆水面</div>
+                  <p class="food-dish-desc">发酵浆水做汤，酸爽开胃，配韭菜辣子，夏日消暑神器，天水、兰州皆有名店。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">面食</span>
+                    <span class="food-tag">酸爽</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">甜醅子</div>
+                  <p class="food-dish-desc">燕麦或青稞发酵，口感软糯微醺，冰镇后清甜解暑，兰州夜市常见。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">甜品</span>
+                    <span class="food-tag">发酵</span>
+                  </div>
+                </li>
+                <li class="food-dish">
+                  <div class="food-dish-name">灰豆子</div>
+                  <p class="food-dish-desc">豌豆熬至沙糯，加碱呈灰褐色，枣泥点缀，兰州传统甜品，温润绵密。</p>
+                  <div class="food-dish-tags">
+                    <span class="food-tag">甜品</span>
+                    <span class="food-tag">传统</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="#top" class="food-section-back">↑ 返回顶部</a>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="food-float-actions" id="floatActions" aria-label="快捷导航">
+    <a href="#top" class="food-float-btn" title="返回顶部" aria-label="返回顶部">↑</a>
+    <a href="index.html" class="food-float-btn food-float-btn-home" title="返回首页" aria-label="返回首页">🏠</a>
+  </div>
+
+  <footer class="site-footer">
+    <p>西域食志 · 一路走，一路吃 · <a href="index.html" class="footer-home-link">返回首页</a></p>
+  </footer>
+
+  <script src="js/food.js"></script>
+</body>
+</html>
