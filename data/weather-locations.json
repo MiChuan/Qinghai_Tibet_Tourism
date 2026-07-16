@@ -1,0 +1,164 @@
+{
+  "regions": [
+    {
+      "id": "guiyang",
+      "name": "贵阳",
+      "province": "贵州",
+      "icon": "🌿",
+      "latitude": 26.6470,
+      "longitude": 106.6302,
+      "altitude": "1100m",
+      "note": "出发/返程城市"
+    },
+    {
+      "id": "xining",
+      "name": "西宁",
+      "province": "青海",
+      "icon": "🏔️",
+      "latitude": 36.6171,
+      "longitude": 101.7778,
+      "altitude": "2260m",
+      "note": "青海门户，高原初体验"
+    },
+    {
+      "id": "qinghai-lake",
+      "name": "青海湖",
+      "province": "青海",
+      "icon": "💧",
+      "latitude": 36.5440,
+      "longitude": 100.4920,
+      "altitude": "3200m",
+      "note": "Day 2 核心景点"
+    },
+    {
+      "id": "chaka",
+      "name": "茶卡盐湖",
+      "province": "青海",
+      "icon": "🪞",
+      "latitude": 36.7150,
+      "longitude": 99.0650,
+      "altitude": "3059m",
+      "note": "天空之镜"
+    },
+    {
+      "id": "golmud",
+      "name": "格尔木",
+      "province": "青海",
+      "icon": "🚂",
+      "latitude": 36.4060,
+      "longitude": 94.9050,
+      "altitude": "2800m",
+      "note": "进藏/出藏枢纽"
+    },
+    {
+      "id": "lhasa",
+      "name": "拉萨",
+      "province": "西藏",
+      "icon": "🙏",
+      "latitude": 29.6520,
+      "longitude": 91.1720,
+      "altitude": "3650m",
+      "note": "圣城，多次停留"
+    },
+    {
+      "id": "linzhi",
+      "name": "林芝/米林",
+      "province": "西藏",
+      "icon": "🌲",
+      "latitude": 29.6540,
+      "longitude": 94.3620,
+      "altitude": "2900m",
+      "note": "雅鲁藏布大峡谷"
+    },
+    {
+      "id": "shigatse",
+      "name": "日喀则",
+      "province": "西藏",
+      "icon": "⛰️",
+      "latitude": 29.2670,
+      "longitude": 88.8800,
+      "altitude": "3800m",
+      "note": "珠峰前站"
+    },
+    {
+      "id": "ebc",
+      "name": "珠峰大本营",
+      "province": "西藏",
+      "icon": "🏔️",
+      "latitude": 28.3570,
+      "longitude": 86.8560,
+      "altitude": "5200m",
+      "note": "全程最高海拔"
+    },
+    {
+      "id": "namtso",
+      "name": "纳木措",
+      "province": "西藏",
+      "icon": "🌊",
+      "latitude": 30.7090,
+      "longitude": 91.0950,
+      "altitude": "4718m",
+      "note": "圣湖，易高反"
+    },
+    {
+      "id": "dunhuang",
+      "name": "敦煌",
+      "province": "甘肃",
+      "icon": "🏜️",
+      "latitude": 40.1420,
+      "longitude": 94.6620,
+      "altitude": "1100m",
+      "note": "莫高窟、鸣沙山"
+    },
+    {
+      "id": "urumqi",
+      "name": "乌鲁木齐",
+      "province": "新疆",
+      "icon": "🕌",
+      "latitude": 43.8260,
+      "longitude": 87.6170,
+      "altitude": "800m",
+      "note": "新疆补给中心"
+    },
+    {
+      "id": "sayram",
+      "name": "赛里木湖",
+      "province": "新疆",
+      "icon": "💎",
+      "latitude": 44.6070,
+      "longitude": 81.1500,
+      "altitude": "2070m",
+      "note": "高山湖泊"
+    },
+    {
+      "id": "yining",
+      "name": "伊宁",
+      "province": "新疆",
+      "icon": "🌸",
+      "latitude": 43.9210,
+      "longitude": 81.3240,
+      "altitude": "660m",
+      "note": "伊犁河谷"
+    },
+    {
+      "id": "bayanbulak",
+      "name": "巴音布鲁克",
+      "province": "新疆",
+      "icon": "🐎",
+      "latitude": 43.0340,
+      "longitude": 84.1530,
+      "altitude": "2500m",
+      "note": "草原湿地"
+    },
+    {
+      "id": "lanzhou",
+      "name": "兰州",
+      "province": "甘肃",
+      "icon": "🍜",
+      "latitude": 36.0610,
+      "longitude": 103.8340,
+      "altitude": "1500m",
+      "note": "过渡中转"
+    }
+  ]
+}

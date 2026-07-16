@@ -1,0 +1,195 @@
+{
+  "title": "海拔变化图",
+  "subtitle": "全程海拔 0–5200m",
+  "stats": {
+    "maxAltitude": 5200,
+    "minAltitude": 660,
+    "maxPoint": "珠峰大本营",
+    "minPoint": "伊宁",
+    "highRiskCount": 5
+  },
+  "points": [
+    {
+      "day": 1,
+      "name": "贵阳",
+      "altitude": 1100,
+      "icon": "🌿",
+      "note": "出发城市"
+    },
+    {
+      "day": 1,
+      "name": "西宁",
+      "altitude": 2260,
+      "icon": "🏔️",
+      "note": "青海门户，高原初体验"
+    },
+    {
+      "day": 2,
+      "name": "青海湖",
+      "altitude": 3200,
+      "icon": "💧",
+      "note": "Day 2 核心景点"
+    },
+    {
+      "day": 2,
+      "name": "茶卡盐湖",
+      "altitude": 3059,
+      "icon": "🪞",
+      "note": "天空之镜"
+    },
+    {
+      "day": 2,
+      "name": "格尔木",
+      "altitude": 2800,
+      "icon": "🚂",
+      "note": "进藏枢纽"
+    },
+    {
+      "day": 3,
+      "name": "唐古拉山口",
+      "altitude": 5072,
+      "icon": "⛰️",
+      "note": "火车翻越，全程最高点之一"
+    },
+    {
+      "day": 3,
+      "name": "拉萨",
+      "altitude": 3650,
+      "icon": "🙏",
+      "note": "圣城，适应休整"
+    },
+    {
+      "day": 5,
+      "name": "林芝/米林",
+      "altitude": 2900,
+      "icon": "🌲",
+      "note": "雅鲁藏布大峡谷"
+    },
+    {
+      "day": 6,
+      "name": "巴松措",
+      "altitude": 3480,
+      "icon": "💎",
+      "note": "高峡深谷中的圣湖"
+    },
+    {
+      "day": 6,
+      "name": "羊卓雍措",
+      "altitude": 4441,
+      "icon": "🌊",
+      "note": "西藏三大圣湖之一"
+    },
+    {
+      "day": 6,
+      "name": "卡若拉冰川",
+      "altitude": 5020,
+      "icon": "❄️",
+      "note": "离公路最近的冰川"
+    },
+    {
+      "day": 6,
+      "name": "日喀则",
+      "altitude": 3800,
+      "icon": "⛩️",
+      "note": "珠峰前站"
+    },
+    {
+      "day": 7,
+      "name": "加乌拉山口",
+      "altitude": 5198,
+      "icon": "🏔️",
+      "note": "远眺珠峰最佳位置"
+    },
+    {
+      "day": 7,
+      "name": "珠峰大本营",
+      "altitude": 5200,
+      "icon": "🏔️",
+      "note": "全程最高海拔"
+    },
+    {
+      "day": 8,
+      "name": "纳木措",
+      "altitude": 4718,
+      "icon": "🌊",
+      "note": "圣湖，易高反"
+    },
+    {
+      "day": 8,
+      "name": "拉萨",
+      "altitude": 3650,
+      "icon": "🙏",
+      "note": "返回拉萨休整"
+    },
+    {
+      "day": 9,
+      "name": "格尔木",
+      "altitude": 2800,
+      "icon": "🚂",
+      "note": "火车返程"
+    },
+    {
+      "day": 10,
+      "name": "敦煌",
+      "altitude": 1100,
+      "icon": "🏜️",
+      "note": "莫高窟、鸣沙山"
+    },
+    {
+      "day": 11,
+      "name": "乌鲁木齐",
+      "altitude": 800,
+      "icon": "🕌",
+      "note": "新疆补给中心"
+    },
+    {
+      "day": 11,
+      "name": "天山大峡谷",
+      "altitude": 2000,
+      "icon": "🏔️",
+      "note": "红褐色峡谷"
+    },
+    {
+      "day": 12,
+      "name": "赛里木湖",
+      "altitude": 2070,
+      "icon": "💎",
+      "note": "高山湖泊"
+    },
+    {
+      "day": 12,
+      "name": "伊宁",
+      "altitude": 660,
+      "icon": "🌸",
+      "note": "伊犁河谷，全程最低"
+    },
+    {
+      "day": 13,
+      "name": "巴音布鲁克",
+      "altitude": 2500,
+      "icon": "🐎",
+      "note": "草原湿地"
+    },
+    {
+      "day": 13,
+      "name": "乌鲁木齐",
+      "altitude": 800,
+      "icon": "🕌",
+      "note": "返回乌鲁木齐"
+    },
+    {
+      "day": 14,
+      "name": "兰州",
+      "altitude": 1500,
+      "icon": "🍜",
+      "note": "过渡中转"
+    },
+    {
+      "day": 15,
+      "name": "贵阳",
+      "altitude": 1100,
+      "icon": "🌿",
+      "note": "返程结束"
+    }
+  ]
+}

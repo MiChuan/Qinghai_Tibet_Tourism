@@ -1,6 +1,6 @@
 # 青藏新疆大环线 · 旅行助手
 
-15 天青藏新疆大环线旅行规划网站，托管于 GitHub Pages，包含 **路书**、**物资准备清单** 与 **西域食志** 三个模块。
+15 天青藏新疆大环线旅行规划网站，托管于 GitHub Pages，包含 **路书**、**物资准备清单**、**西域食志**、**沿途天气** 与 **海拔变化** 五个模块。
 
 ## 在线访问
 
@@ -28,35 +28,62 @@
 - 每个板块带图片展示与省份跳转入口
 - 点击可快速进入对应省份美食内容
 
+### 4. 沿途天气
+
+- 16 个途经地区实时天气与未来 7 天预报
+- 展示温度、体感、湿度、风速、风向及降水概率
+- 数据来自 [Open-Meteo](https://open-meteo.com/)，无需 API Key
+- 左侧地区导航 + 一键刷新
+
+### 5. 海拔变化
+
+- 全程 26 个关键节点海拔折线图（基于 Chart.js）
+- 海拔风险三级分级：安全（＜3000m）、注意（3000–4000m）、高反风险（＞4000m）
+- 统计卡片展示最高/最低海拔与高反风险路段数
+- 途经点详情列表，点击可高亮图表对应数据点
+- 响应式布局，支持打印
+
 ## 项目结构
 
 ```
-├── index.html          # 首页（模块入口）
-├── routebook.html      # 路书页面
-├── checklist.html      # 物资清单页面
-├── css/style.css       # 统一样式
+├── index.html              # 首页（模块入口）
+├── routebook.html          # 路书页面
+├── checklist.html          # 物资清单页面
+├── food.html               # 西域食志页面
+├── weather.html            # 沿途天气页面
+├── elevation.html          # 海拔变化页面
+├── serve.ps1               # Windows 本地预览脚本（无需 Node/Python）
+├── css/style.css           # 统一样式
 ├── js/
-│   ├── routebook.js    # 路书交互逻辑
-│   └── checklist.js    # 清单交互 + 本地存储
+│   ├── routebook.js        # 路书交互逻辑
+│   ├── checklist.js        # 清单交互 + 本地存储
+│   ├── food.js             # 食志省份导航
+│   ├── weather.js          # 天气数据加载与展示
+│   └── elevation.js        # 海拔折线图（Chart.js）
 ├── data/
-│   ├── itinerary.json  # 行程数据
-│   └── checklist.json  # 清单数据
+│   ├── itinerary.json      # 行程数据
+│   ├── checklist.json      # 清单数据
+│   ├── weather-locations.json  # 天气地区坐标配置
+│   └── elevation.json      # 海拔变化节点数据
 └── .github/workflows/pages.yml  # GitHub Pages 自动部署
 ```
 
 ## 本地预览
 
-无需构建步骤，直接用浏览器打开或使用本地服务器：
+无需构建步骤，但**需要通过 HTTP 访问**（天气模块需加载 JSON 与外部 API，不能直接双击 HTML 打开）。
 
 ```bash
-# Python
-python -m http.server 8080
+# Node.js
+npx serve . -l 3000
 
-# Node.js (npx)
-npx serve .
+# Python
+python -m http.server 3000
+
+# Windows PowerShell（无需安装 Node/Python）
+powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
 
-然后访问 `http://localhost:8080`
+然后访问 `http://localhost:3000`（或 `serve.ps1` 默认的 `8080` 端口）。
 
 ## 部署到 GitHub Pages
 
@@ -89,6 +116,8 @@ npx serve .
 
 - 修改行程：编辑 `data/itinerary.json`（同时可更新 `路书.txt` 作为备份）
 - 修改清单：编辑 `data/checklist.json`
+- 修改天气地区：编辑 `data/weather-locations.json`（调整名称、坐标、海拔、备注）
+- 修改海拔节点：编辑 `data/elevation.json`（调整名称、海拔、天数、备注）
 - 原始 HTML 清单备份：`青藏新疆大环线_旅行装备Checklist.html`
 
 ## 路线概览
