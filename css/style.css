@@ -948,7 +948,8 @@ a {
   text-decoration: underline;
 }
 
-.food-float-actions {
+.food-float-actions,
+.float-actions {
   position: fixed;
   right: 20px;
   bottom: 24px;
@@ -962,13 +963,15 @@ a {
   transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
 }
 
-.food-float-actions.visible {
+.food-float-actions.visible,
+.float-actions.visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.food-float-btn {
+.food-float-btn,
+.float-btn {
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -982,12 +985,14 @@ a {
   transition: background 0.2s, transform 0.2s;
 }
 
-.food-float-btn:hover {
+.food-float-btn:hover,
+.float-btn:hover {
   background: var(--primary-dark);
   transform: scale(1.08);
 }
 
-.food-float-btn-home {
+.food-float-btn-home,
+.float-btn-home {
   font-size: 20px;
 }
 
@@ -1669,6 +1674,7 @@ a {
   .day-sidebar,
   .food-sidebar,
   .food-float-actions,
+  .float-actions,
   .weather-sidebar {
     display: none !important;
   }
@@ -1686,5 +1692,158 @@ a {
   .section-content {
     max-height: none !important;
     padding: 8px 18px !important;
+  }
+}
+
+/* 特产文创模块 */
+.specialty-page .page-header p {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.specialty-group {
+  margin-top: 20px;
+}
+
+.specialty-group + .specialty-group {
+  margin-top: 24px;
+}
+
+.specialty-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.specialty-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.specialty-item {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.specialty-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.specialty-item-img {
+  height: 130px;
+  background-size: cover;
+  background-position: center;
+}
+
+.specialty-item-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.specialty-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.specialty-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.specialty-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.specialty-badge-product {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.specialty-badge-culture {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.specialty-item-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.specialty-item .food-dish-tags {
+  margin-top: 2px;
+}
+
+/* 特产文创配图（渐变兜底 + 主题图片） */
+.sp-img-jade {
+  background-image: linear-gradient(rgba(5, 150, 105, 0.28), rgba(15, 23, 42, 0.22)), url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-herb {
+  background-image: linear-gradient(rgba(22, 101, 52, 0.3), rgba(37, 99, 235, 0.18)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-craft {
+  background-image: linear-gradient(rgba(120, 53, 15, 0.3), rgba(37, 99, 235, 0.18)), url('https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-textile {
+  background-image: linear-gradient(rgba(190, 24, 93, 0.26), rgba(37, 99, 235, 0.2)), url('https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-painting {
+  background-image: linear-gradient(rgba(124, 45, 18, 0.3), rgba(37, 99, 235, 0.2)), url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-fruit {
+  background-image: linear-gradient(rgba(220, 38, 38, 0.24), rgba(37, 99, 235, 0.18)), url('https://images.unsplash.com/photo-1447279506476-3faec8071eee?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-silver {
+  background-image: linear-gradient(rgba(30, 41, 59, 0.3), rgba(37, 99, 235, 0.2)), url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-flower {
+  background-image: linear-gradient(rgba(126, 34, 206, 0.26), rgba(37, 99, 235, 0.18)), url('https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=800&q=80');
+}
+
+.sp-img-scenic {
+  background-image: linear-gradient(rgba(37, 99, 235, 0.24), rgba(15, 23, 42, 0.22)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80');
+}
+
+@media (max-width: 768px) {
+  .specialty-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .specialty-items {
+    grid-template-columns: 1fr;
   }
 }
